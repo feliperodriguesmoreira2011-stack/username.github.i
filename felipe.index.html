@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MundiTrip — Seu próximo destino começa aqui</title>
+  <meta name="description" content="Pacotes de viagem, voos, hotéis, passeios e seguros. Reserve online com a MundiTrip." />
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --card: #0b1022; /* deep blue */
+      --muted: #94a3b8; /* slate-400 */
+      --text: #e2e8f0; /* slate-200 */
+      --brand: #22d3ee; /* cyan-400 */
+      --brand-2: #38bdf8; /* sky-400 */
+      --accent: #f59e0b; /* amber-500 */
+      --ok: #10b981; /* emerald-500 */
+      --danger: #ef4444; /* red-500 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --r: 16px; /* border radius */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1022 0%, #0f172a 100%);color:var(--text);font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji', 'Segoe UI Symbol';}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+    .container{max-width:1200px;margin:0 auto;padding:20px}/* Header */
+header{position:sticky;top:0;z-index:99;background:rgba(11,16,34,.8);backdrop-filter: blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px}
+.logo .badge{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-weight:900;color:#001018}
+.nav a{color:var(--text);opacity:.9}
+.menu{display:flex;gap:18px;align-items:center}
+.menu a{padding:8px 10px;border-radius:8px}
+.menu a:hover{background:rgba(255,255,255,.06)}
+.cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#001018;border:none;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);cursor:pointer}
+
+/* Hero */
+.hero{position:relative;border-radius:20px;overflow:hidden;margin-top:20px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 600px at 20% 10%, rgba(34,211,238,.25), transparent), radial-gradient(900px 900px at 80% 30%, rgba(56,189,248,.25), transparent)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:36px;min-height:420px;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));}
+@media (max-width: 900px){.hero-inner{grid-template-columns:1fr;min-height:auto}}
+.hero h1{margin:0 0 10px 0;font-size: clamp(28px, 5vw, 48px);line-height:1.05}
+.hero p{margin:0 0 16px 0;color:var(--muted)}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{padding:6px 10px;border:1px dashed rgba(255,255,255,.2);border-radius:999px;font-size:12px;color:var(--muted)}
+
+/* Search Card */
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);box-shadow:var(--shadow)}
+.search{padding:16px}
+.search form{display:grid;grid-template-columns: 1.2fr 1fr 1fr .8fr;gap:12px}
+@media (max-width: 900px){.search form{grid-template-columns:1fr 1fr;}}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:12px;color:var(--muted)}
+input, select{background:#0a0f21;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;color:var(--text)}
+.btn{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#001018;border:none;padding:12px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+
+/* Sections */
+section{margin:40px 0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title h2{margin:0;font-size: clamp(20px, 3.5vw, 32px)}
+.section-title p{margin:0;color:var(--muted)}
+
+/* Grid cards */
+.grid{display:grid;grid-template-columns: repeat(3,1fr);gap:18px}
+@media (max-width: 900px){.grid{grid-template-columns: 1fr}}
+.pkg{position:relative;overflow:hidden}
+.pkg .cover{height:220px;background:linear-gradient(180deg,#111827,#1f2937);border-radius:12px;display:grid;place-items:center;color:#cbd5e1;font-weight:700;letter-spacing:.3px}
+.pkg .badge{position:absolute;top:10px;left:10px;background:#001018;color:var(--brand);border:1px solid rgba(34,211,238,.5);padding:6px 8px;border-radius:999px;font-size:12px}
+.pkg .body{padding:12px}
+.stars{font-size:14px;color:#ffd166}
+.price{display:flex;align-items:baseline;gap:8px}
+.price .now{font-size:22px;font-weight:900}
+.price .old{text-decoration:line-through;color:#94a3b8}
+.pkg footer{display:flex;gap:10px;margin-top:10px}
+.ghost{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--text);padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+
+/* Carousel */
+.carousel{position:relative}
+.carousel-track{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:4px}
+.slide{min-width:280px;scroll-snap-align:start}
+.carousel .nav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.arrow{pointer-events:auto;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(10,15,33,.6);display:grid;place-items:center;cursor:pointer}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tab{padding:8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:var(--muted);cursor:pointer}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#001018;border-color:transparent;font-weight:800}
+
+/* Accordion */
+details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .panel{background:#0b1022;border:1px solid rgba(255,255,255,.12);border-radius:16px;max-width:860px;width:100%;box-shadow:var(--shadow);overflow:hidden}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0}
+.panel .content{padding:16px}
+
+/* Forms */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width: 700px){.two{grid-template-columns:1fr}}
+.msg{margin-top:10px;font-size:14px}
+.msg.ok{color:var(--ok)}
+.msg.err{color:var(--danger)}
+
+/* Footer */
+footer.site{margin-top:40px;padding:24px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><div class="badge">M</div> MundiTrip</div>
+      <nav class="menu">
+        <a href="#pacotes">Pacotes</a>
+        <a href="#promos">Promoções</a>
+        <a href="#senegal">Senegal</a>
+        <a href="#faq">FAQ</a>
+        <button class="cta" id="openBooking">Reservar</button>
+      </nav>
+    </div>
+  </header> <!-- HERO --> <div class="container hero card">
+    <div class="hero-inner">
+      <div>
+        <h1>Descubra o mundo com a MundiTrip</h1>
+        <p>Ofertas exclusivas, atendimento humanizado e roteiros completos. Sua viagem, do seu jeito — com voos, hotéis, passeios e seguro em um só lugar.</p>
+        <div class="chips">
+          <span class="chip">Cancelamento grátis*</span>
+          <span class="chip">Parcelamento em até 12x</span>
+          <span class="chip">Atendimento 24h</span>
+        </div>
+      </div>
+      <div class="search card">
+        <form id="searchForm">
+          <div class="field">
+            <label>Destino</label>
+            <input type="text" id="destino" placeholder="Ex.: Maceió, Paris, Dakar" required />
+          </div>
+          <div class="field">
+            <label>Check-in</label>
+            <input type="date" id="checkin" required />
+          </div>
+          <div class="field">
+            <label>Check-out</label>
+            <input type="date" id="checkout" required />
+          </div>
+          <div class="field">
+            <label>Hóspedes</label>
+            <select id="hospedes">
+              <option>1 adulto</option>
+              <option>2 adultos</option>
+              <option>3 adultos</option>
+              <option>Família (2+2)</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Buscar</button>
+        </form>
+        <div id="searchMsg" class="msg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div> <!-- PACOTES EM DESTAQUE --> <section class="container" id="pacotes">
+    <div class="section-title">
+      <h2>Pacotes em destaque</h2>
+      <p>Escolhidos a dedo para você</p>
+    </div>
+    <div class="grid" id="cardsGrid">
+      <!-- Cards gerados por JS -->
+    </div>
+  </section> <!-- CARROSSEL PROMO --> <section class="container" id="promos">
+    <div class="section-title">
+      <h2>Promoções relâmpago</h2>
+      <p>Ofertas por tempo limitado</p>
+    </div>
+    <div class="carousel card">
+      <div class="carousel-track" id="promoTrack" aria-label="Promoções">
+        <!-- Slides via JS -->
+      </div>
+      <div class="nav">
+        <button class="arrow" id="leftPromo" aria-label="Anterior">◀</button>
+        <button class="arrow" id="rightPromo" aria-label="Próximo">▶</button>
+      </div>
+    </div>
+  </section> <!-- SENEGAL ROTEIRO (inspirado no seu PDF) --> <section class="container" id="senegal">
+    <div class="section-title">
+      <h2>Senegal: 7 dias inesquecíveis</h2>
+      <p>Capital vibrante, história, natureza e litoral</p>
+    </div><div class="tabs" role="tablist">
+  <button class="tab active" data-tab="dia1">Dakar</button>
+  <button class="tab" data-tab="dia3">Ilha de Gorée</button>
+  <button class="tab" data-tab="dia4">Lago Rosa</button>
+  <button class="tab" data-tab="dia5">Niokolo Koba</button>
+  <button class="tab" data-tab="dia6">Saint‑Louis</button>
+</div>
+
+<div class="card" id="senegalPane" style="padding:16px;">
+  <!-- Conteúdo alternado via JS -->
+  <div class="msg">Selecione uma aba para ver detalhes do roteiro.</div>
+</div>
+
+  </section> <!-- FAQ --> <section class="container" id="faq">
+    <div class="section-title">
+      <h2>Perguntas frequentes</h2>
+      <p>Informações importantes antes de reservar</p>
+    </div>
+    <details>
+      <summary>Posso parcelar minha viagem?</summary>
+      <p>Sim! Parcelamos em até 12x sem juros nos cartões parceiros. Consulte condições durante a finalização.</p>
+    </details>
+    <details>
+      <summary>O que está incluso nos pacotes?</summary>
+      <p>Em geral, voos, hospedagem, traslados principais e alguns passeios. Leia a seção "O que inclui" de cada pacote.</p>
+    </details>
+    <details>
+      <summary>Há cancelamento gratuito?</summary>
+      <p>Oferecemos <em>cancelamento grátis</em> em diversos produtos até 7 dias antes do check‑in. Verifique as regras específicas do seu pacote.</p>
+    </details>
+  </section> <!-- RODAPÉ --> <footer class="site">
+    <div class="container two">
+      <div>
+        <div class="logo" style="margin-bottom:8px"><div class="badge">M</div> MundiTrip</div>
+        <p>© <span id="year"></span> MundiTrip Viagens e Turismo LTDA – CNPJ 00.000.000/0000‑00</p>
+        <p class="muted">Atendimento 24h · SAC 0800 000 000 · WhatsApp (11) 99999‑9999</p>
+      </div>
+      <form id="newsForm" class="card" style="padding:12px">
+        <label for="emailNews">Receba ofertas por e‑mail</label>
+        <div class="two">
+          <input id="emailNews" type="email" placeholder="seu@email.com" required />
+          <button class="btn" type="submit">Quero receber</button>
+        </div>
+        <div id="newsMsg" class="msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </footer> <!-- MODAL DE RESERVA --> <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="panel">
+      <header>
+        <strong id="bkTitle">Finalizar reserva</strong>
+        <button class="ghost" id="closeBooking">Fechar</button>
+      </header>
+      <div class="content">
+        <form id="bookingForm" class="two">
+          <div class="field">
+            <label>Nome completo</label>
+            <input required>
+          </div>
+          <div class="field">
+            <label>E‑mail</label>
+            <input type="email" required>
+          </div>
+          <div class="field">
+            <label>Destino</label>
+            <input id="bookingDestino" placeholder="Ex.: Senegal 7 dias" required>
+          </div>
+          <div class="field">
+            <label>Data desejada</label>
+            <input type="date" required>
+          </div>
+          <div class="field">
+            <label>Adultos</label>
+            <select><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          </div>
+          <div class="field">
+            <label>Crianças</label>
+            <select><option>0</option><option>1</option><option>2</option><option>3</option></select>
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>Observações</label>
+            <input placeholder="Preferências de voo, hotel, etc.">
+          </div>
+          <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Solicitar orçamento</button>
+            <span id="bookingMsg" class="msg" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div> <script>
+    // Dados de pacotes (editáveis)
+    const pacotes = [
+      {id:'senegal', titulo:'Senegal Essencial 7D', estrelas:4.6, precoDe: 5890, precoPor: 4690, dias:7, cidade:'Dakar', destaque:true, capa:'Senegal'},
+      {id:'maceio', titulo:'Maceió All Inclusive 5D', estrelas:4.8, precoDe: 3890, precoPor: 2990, dias:5, cidade:'Maceió', destaque:true, capa:'Maceió'},
+      {id:'paris', titulo:'Paris & Castelo de Loire 7D', estrelas:4.7, precoDe: 8990, precoPor: 7490, dias:7, cidade:'Paris', destaque:false, capa:'Paris'},
+      {id:'gramado', titulo:'Natal Luz em Gramado 4D', estrelas:4.9, precoDe: 3290, precoPor: 2590, dias:4, cidade:'Gramado', destaque:false, capa:'Gramado'},
+      {id:'cancun', titulo:'Cancún Praia e Diversão 6D', estrelas:4.5, precoDe: 6890, precoPor: 5190, dias:6, cidade:'Cancún', destaque:false, capa:'Cancún'},
+      {id:'buenos', titulo:'Buenos Aires Gastronômico 4D', estrelas:4.4, precoDe: 2890, precoPor: 2190, dias:4, cidade:'Buenos Aires', destaque:false, capa:'Buenos'}
+    ];
+
+    const promos = [
+      {texto:'🔥 Até 30% OFF em praias do Nordeste', id:'maceio'},
+      {texto:'✈️ Europa em 12x sem juros', id:'paris'},
+      {texto:'🌍 África Ocidental: Senegal 7D', id:'senegal'},
+      {texto:'🎄 Natal Luz em Gramado', id:'gramado'}
+    ];
+
+    // Utilitários
+    const fmt = (n)=> n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+    // Render cards
+    const grid = document.getElementById('cardsGrid');
+    grid.innerHTML = pacotes.map(p=>`
+      <article class="card pkg" data-id="${p.id}">
+        <div class="cover" aria-hidden="true">${p.capa}</div>
+        <span class="badge">${p.dias} dias</span>
+        <div class="body">
+          <h3 style="margin:0 0 6px 0">${p.titulo}</h3>
+          <div class="stars">${'★'.repeat(Math.round(p.estrelas))} <span style="color:#94a3b8">(${p.estrelas.toFixed(1)})</span></div>
+          <p style="color:#94a3b8;margin:6px 0">Saídas de ${p.cidade}</p>
+          <div class="price">
+            <span class="old">${fmt(p.precoDe)}</span>
+            <span class="now">${fmt(p.precoPor)}</span>
+          </div>
+          <footer>
+            <button class="ghost ver-det" data-id="${p.id}">Detalhes</button>
+            <button class="btn reservar" data-id="${p.id}">Reservar</button>
+          </footer>
+        </div>
+      </article>
+    `).join('');
+
+    // Promo carousel
+    const track = document.getElementById('promoTrack');
+    track.innerHTML = promos.map(p=>`<div class="slide card" style="padding:16px"><strong>${p.texto}</strong><p style="color:#94a3b8">Clique para ver mais</p></div>`).join('');
+    document.getElementById('leftPromo').onclick = ()=> track.scrollBy({left:-320,behavior:'smooth'});
+    document.getElementById('rightPromo').onclick = ()=> track.scrollBy({left:320,behavior:'smooth'});
+
+    // Tabs Senegal
+    const senegalTabs = {
+      dia1:`<h3>Dakar (2 dias)</h3><p>Explore mercados tradicionais como Sandaga e Kermel, o Farol des Mamelles e a Corniche. Gastronomia com influência francesa e africana.</p>`,
+      dia3:`<h3>Ilha de Gorée</h3><p>Travessia de barco e visita à Casa dos Escravos, património histórico que convida à reflexão, além de ruas coloniais fotogénicas.</p>`,
+      dia4:`<h3>Lago Rosa (Lac Rose)</h3><p>Famoso pela coloração peculiar e pelas salinas. Passeios de 4x4 nas dunas opcionais.</p>`,
+      dia5:`<h3>Parque Nacional Niokolo Koba</h3><p>Reserva de biodiversidade com chance de observação de fauna e savanas. Melhor com guia local.</p>`,
+      dia6:`<h3>Saint‑Louis</h3><p>Arquitetura colonial, pontes históricas e atmosfera musical. Ideal para fechar a viagem.</p>`
+    };
+    const pane = document.getElementById('senegalPane');
+    const tabEls = document.querySelectorAll('.tab');
+    tabEls.forEach(btn=>btn.addEventListener('click',()=>{
+      tabEls.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      pane.innerHTML = senegalTabs[btn.dataset.tab];
+    }));
+    // Inicia com Dakar
+    pane.innerHTML = senegalTabs['dia1'];
+
+    // Busca
+    const searchForm = document.getElementById('searchForm');
+    const searchMsg = document.getElementById('searchMsg');
+    searchForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const q = document.getElementById('destino').value.trim().toLowerCase();
+      const results = pacotes.filter(p=> p.titulo.toLowerCase().includes(q) || p.cidade.toLowerCase().includes(q) || p.id.includes(q));
+      if(results.length){
+        grid.innerHTML = results.map(r=> grid.querySelector(`[data-id="${r.id}"]`)?.outerHTML || '').join('');
+        searchMsg.textContent = `Encontramos ${results.length} opção(ões).`;
+        searchMsg.className = 'msg ok';
+      } else {
+        searchMsg.textContent = 'Nenhum pacote encontrado. Tente outro destino.';
+        searchMsg.className = 'msg err';
+      }
+    });
+
+    // Modal de reserva
+    const openBooking = document.getElementById('openBooking');
+    const modal = document.getElementById('bookingModal');
+    const closeBooking = document.getElementById('closeBooking');
+    const bookingDestino = document.getElementById('bookingDestino');
+    openBooking.onclick = ()=>{ modal.classList.add('open'); bookingDestino.value=''; };
+    closeBooking.onclick = ()=> modal.classList.remove('open');
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') modal.classList.remove('open'); });
+
+    // Ações dos cards (delegação de eventos)
+    document.body.addEventListener('click', (e)=>{
+      const det = e.target.closest('.ver-det');
+      if(det){
+        const id = det.dataset.id;
+        const p = pacotes.find(x=>x.id===id);
+        alert(`${p.titulo}\n\nInclui: Aéreos + Hotel + Traslados + Passeios selecionados.\nSaídas de ${p.cidade}.\nPreço promocional: ${fmt(p.precoPor)} por pessoa.`);
+      }
+      const res = e.target.closest('.reservar');
+      if(res){
+        const id = res.dataset.id; const p = pacotes.find(x=>x.id===id);
+        modal.classList.add('open');
+        bookingDestino.value = p ? p.titulo : '';
+      }
+    });
+
+    // Form reserva
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingMsg = document.getElementById('bookingMsg');
+    bookingForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      bookingMsg.textContent = 'Pedido enviado! Em breve nossa equipe entrará em contato.';
+      bookingMsg.className = 'msg ok';
+      setTimeout(()=>{ modal.classList.remove('open'); bookingForm.reset(); }, 1400);
+    });
+
+    // Newsletter
+    const newsForm = document.getElementById('newsForm');
+    const newsMsg = document.getElementById('newsMsg');
+    newsForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('emailNews').value;
+      const ok = /.+@.+\..+/.test(email);
+      if(ok){ newsMsg.textContent='Inscrição realizada com sucesso!'; newsMsg.className='msg ok'; newsForm.reset(); }
+      else { newsMsg.textContent='Verifique o e‑mail informado.'; newsMsg.className='msg err'; }
+    });
+
+    // Ano
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script></body>
+</html>
